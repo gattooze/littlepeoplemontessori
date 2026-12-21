@@ -15,7 +15,7 @@
      friction to an RSVP flow for no real benefit at this stage). -->
 <meta name="robots" content="noindex, nofollow">
 <title>Open House RSVP — little people montessori</title>
-<meta name="description" content="Reserve your spot at our Open House -- Saturday, 22 August 2026.">
+<meta name="description" content="Register your interest in visiting Little People Montessori, Vile Parle (West), Mumbai.">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FZBXL0KV8W"></script>
@@ -171,47 +171,6 @@
   .f-field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23636262' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; padding-right: 2.2rem; }
   .f-hint { font-size: 0.78rem; color: var(--ink-2); }
   .f-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  /* time-slot picker: real buttons (not a native <select>) so a full
-     slot can actually be shown red/disabled -- <option> elements can't
-     be styled with a background colour consistently across browsers. */
-  .rf-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr)); gap: 0.55rem; }
-  .rf-slot-btn {
-    font-family: var(--body); font-size: 0.92rem; color: var(--ink);
-    background: var(--ground-2); border: 1px solid var(--line-solid); border-radius: 10px;
-    padding: 0.6rem 0.5rem; cursor: pointer; text-align: center;
-    display: flex; flex-direction: column; gap: 0.2rem; align-items: center;
-    transition: border-color .15s, background .15s;
-  }
-  .rf-slot-btn:hover:not(:disabled) { border-color: var(--action); }
-  .rf-slot-btn:focus { outline: none; border-color: var(--action); box-shadow: 0 0 0 3px color-mix(in srgb, var(--action) 25%, transparent); }
-  .rf-slot-time { font-family: var(--display); font-weight: 600; }
-  .rf-slot-note { font-size: 0.72rem; color: var(--ink-2); }
-  .rf-slot-btn.is-selected { border-color: var(--action); background: color-mix(in srgb, var(--action) 12%, var(--ground-2)); }
-  .rf-slot-btn.is-selected .rf-slot-note { color: var(--action); }
-  .rf-slot-btn.is-full {
-    background: color-mix(in srgb, #C4634A 10%, var(--ground-2));
-    border-color: color-mix(in srgb, #C4634A 40%, var(--line-solid));
-    cursor: not-allowed; opacity: 0.85;
-  }
-  .rf-slot-btn.is-full .rf-slot-time { color: #A2543D; }
-  .rf-slot-btn.is-full .rf-slot-note { color: #C4634A; font-weight: 600; }
-  .f-slot-error { color: #C4634A; }
-  .f-slot-error[hidden] { display: none; }
-
-  /* Sold-out state: every real time slot still renders as a normal
-     "Booked" tile (see renderSlots) -- the wall of red is the point,
-     real scarcity rather than something hidden away. This 9th tile is
-     the one exception: spans the full row so it reads as the one
-     remaining option, not just another grid square. */
-  .rf-slot-btn-contact {
-    grid-column: 1 / -1; padding: 0.9rem 0.8rem;
-    background: color-mix(in srgb, var(--action) 10%, var(--ground-2));
-    border-color: color-mix(in srgb, var(--action) 45%, var(--line-solid));
-  }
-  .rf-slot-btn-contact .rf-slot-time { color: var(--action); }
-  .rf-slot-btn-contact:hover { border-color: var(--action); }
-  .rf-slot-btn-contact.is-selected { background: color-mix(in srgb, var(--action) 18%, var(--ground-2)); }
 
   /* location autocomplete */
   .f-autocomplete { position: relative; }
@@ -375,8 +334,8 @@
     <svg class="spot-mini" viewBox="0 0 90 90" aria-hidden="true"><use href="#spot-parakeet"/></svg>
     <span class="eyebrow">Open House</span>
   </div>
-  <h1>reserve your spot.</h1>
-  <p class="lead">We'd love to show you around. Pick a time below and we'll have everything ready for you.</p>
+  <h1>register your interest.</h1>
+  <p class="lead">We'd love to show you around. Share a few details and our team will be in touch.</p>
 
   <div class="form-card">
     <div class="f-body">
@@ -432,21 +391,12 @@
 
         <span class="f-section-label">Your visit</span>
         <div class="f-field">
-          <p class="f-hint">Our first Open House was booked out. If you're still keen to visit, let us know below and our team will be in touch.</p>
-          <div style="display:none" aria-hidden="true">
-            <label id="rf-slot-label">Time slot</label>
-            <div class="rf-slot-grid" id="rf-slot-picker" role="group" aria-labelledby="rf-slot-label">
-              <!-- Populated by JS below, from the live Sheet count for
-                   each slot -- see FORM_ENDPOINT?action=slot_counts. Kept
-                   in the DOM (just hidden) rather than removed, so its
-                   existing JS still runs and auto-selects the "get in
-                   touch" pseudo-slot -- everyone visiting now is past the
-                   one real Open House date, so there's nothing left to
-                   actually pick. -->
-            </div>
-            <input type="hidden" id="rf-slot" name="slot">
-            <p class="f-hint f-slot-error" id="rf-slot-error" hidden>Please choose a time slot.</p>
-          </div>
+          <p class="f-hint">Our previous Open House was booked out. If you're still keen to visit, let us know below and our team will be in touch.</p>
+          <!-- No time slots, seats or limits: this form is now a plain enquiry.
+               The fixed value below is what apps-script.gs already treats as
+               "no slot, always accept, we'll reach out" -- it keeps the form
+               working identically on the old and the new backend. -->
+          <input type="hidden" name="slot" value="Enquiry — Please contact me">
         </div>
 
         <div class="f-field f-hp" aria-hidden="true">
@@ -454,15 +404,15 @@
           <input id="rf-company" name="company" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <button class="btn" type="submit"><span class="pebble"></span><span class="f-submit-label">Reserve my spot</span></button>
+        <button class="btn" type="submit"><span class="pebble"></span><span class="f-submit-label">Send my details</span></button>
         <p class="f-note">No spam, ever &mdash; this goes straight to us.</p>
         <p class="f-error" id="rf-error">Something went wrong sending that &mdash; please try again, or WhatsApp us directly on <a href="tel:+919137880091" style="color:inherit">+91 91378 80091</a>.</p>
       </form>
     </div>
     <div class="form-thanks">
       <img src="assets/img/logomark.png" alt="" width="26" height="47">
-      <h2 id="thanksHeading">you're in &mdash; see you there.</h2>
-      <p id="thanksBody">We've sent a confirmation to your email with your time slot. We can't wait to show you around.</p>
+      <h2 id="thanksHeading">thanks &mdash; we'll be in touch!</h2>
+      <p id="thanksBody">We've noted your details and will personally reach out soon.</p>
       <p class="redirect-note">Taking you to our Instagram now &mdash; come say hello!</p>
     </div>
   </div>
@@ -494,188 +444,6 @@
      site -- see /forms/DEPLOY-STEPS.md. */
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUkmj133aJEQD5728vo_HXosOT_a54CwY33VM9n2rc3o4GQacg1hDTlqKTjDmsizsb/exec';
   const INSTAGRAM_URL = 'https://www.instagram.com/littlepeople_montessori/';
-
-  // -----------------------------------------------------------
-  // Time slots: generated, not hand-typed -- too easy to fat-finger
-  // an AM/PM by hand across many entries. Edit the constants below
-  // if the date, window, or per-slot capacity changes.
-  // -----------------------------------------------------------
-  const SLOT_DATE_LABEL = 'Sat, 22 Aug';
-  const SLOT_START_MIN = 10 * 60;   // 10:00 AM
-  const SLOT_END_MIN = 13 * 60 + 30; // 1:30 PM
-  const SLOT_INTERVAL_MIN = 30;
-  const SLOT_CAPACITY = 4; // keep in sync with SLOT_CAPACITY in apps-script.gs -- base/fallback only; apps-script.gs's global failsafe (every slot at once, once total real bookings cross its threshold) can bump every slot's real capacity above this, reported in slot_counts' `capacities` map
-  // Pseudo-slot offered once every real time is full (including any
-  // failsafe bonus seats) -- keep this exact string in sync with
-  // CONTACT_ME_TIME in apps-script.gs.
-  const CONTACT_ME_TIME = 'Please contact me';
-
-  function formatSlotTime(totalMin) {
-    const h = Math.floor(totalMin / 60);
-    const m = totalMin % 60;
-    const period = h >= 12 ? 'PM' : 'AM';
-    const h12 = h % 12 === 0 ? 12 : h % 12;
-    return `${h12}:${String(m).padStart(2, '0')} ${period}`;
-  }
-
-  const SLOT_TIMES = [];
-  for (let t = SLOT_START_MIN; t <= SLOT_END_MIN; t += SLOT_INTERVAL_MIN) {
-    SLOT_TIMES.push(formatSlotTime(t));
-  }
-
-  // -----------------------------------------------------------
-  // Time-slot picker: real counts fetched from the Sheet (via
-  // apps-script.gs's ?action=slot_counts), each slot capped at
-  // SLOT_CAPACITY real RSVPs -- full slots render red/disabled/
-  // "Booked". Open slots deliberately UNDERstate how many are left
-  // (a random 2 or 3, never more than the true number) to create
-  // reasonable urgency without ever overstating availability; the
-  // real number is only ever used to decide full vs. not-full, and
-  // apps-script.gs enforces the real cap server-side regardless of
-  // what this page displays.
-  // -----------------------------------------------------------
-  let slotCounts = {};
-  let slotCapacities = {};
-  let selectedSlotValue = '';
-
-  const slotPicker = document.getElementById('rf-slot-picker');
-  const slotHidden = document.getElementById('rf-slot');
-  const slotErrorEl = document.getElementById('rf-slot-error');
-
-  function pickDisplayCount(remaining) {
-    const fake = Math.random() < 0.5 ? 2 : 3;
-    return Math.min(remaining, fake);
-  }
-
-  function selectSlot(btn, value) {
-    selectedSlotValue = value;
-    slotHidden.value = value;
-    slotErrorEl.hidden = true;
-    slotErrorEl.textContent = 'Please choose a time slot.'; // reset in case a previous onRejected overwrote it
-
-    const submitLabelEl = document.querySelector('.f-submit-label');
-    if (submitLabelEl) {
-      submitLabelEl.textContent = value.indexOf(CONTACT_ME_TIME) !== -1 ? 'Send my details' : 'Reserve my spot';
-    }
-
-    Array.from(slotPicker.children).forEach((el) => {
-      const isSel = el === btn;
-      el.classList.toggle('is-selected', isSel);
-      el.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-    });
-  }
-
-  function renderSlots() {
-    slotPicker.innerHTML = '';
-
-    const remainingByTime = SLOT_TIMES.map((time) => {
-      const booked = slotCounts[time] || 0;
-      const capacity = slotCapacities[time] || SLOT_CAPACITY;
-      return capacity - booked;
-    });
-    const allFull = remainingByTime.every((remaining) => remaining <= 0);
-
-    // 9th, always-pickable tile renders first (above the 8 real times)
-    // once everything is sold out -- it comes pre-selected since there's
-    // nothing else valid left to pick, so it needs to be the first thing
-    // a visitor sees, not something they have to scroll past a wall of
-    // "Booked" tiles to find.
-    let contactBtn = null;
-    if (allFull) {
-      slotPicker.classList.add('is-sold-out');
-
-      const contactValue = `${SLOT_DATE_LABEL} — ${CONTACT_ME_TIME}`;
-      contactBtn = document.createElement('button');
-      contactBtn.type = 'button';
-      contactBtn.name = 'slot';
-      contactBtn.dataset.slot = contactValue;
-      contactBtn.className = 'rf-slot-btn rf-slot-btn-contact';
-
-      const contactTimeSpan = document.createElement('span');
-      contactTimeSpan.className = 'rf-slot-time';
-      contactTimeSpan.textContent = 'Get in touch with me';
-      contactBtn.appendChild(contactTimeSpan);
-
-      const contactNoteSpan = document.createElement('span');
-      contactNoteSpan.className = 'rf-slot-note';
-      contactNoteSpan.textContent = 'All our slots are booked out. You are on the waitlist. Our team will reach out to you irrespective. Please go ahead and submit.';
-      contactBtn.appendChild(contactNoteSpan);
-
-      contactBtn.addEventListener('click', () => selectSlot(contactBtn, contactValue));
-      slotPicker.appendChild(contactBtn);
-    } else {
-      slotPicker.classList.remove('is-sold-out');
-    }
-
-    // Every real time still renders, even once all-full -- a grid of
-    // "Booked" tiles is the point (real scarcity, not hidden away), not
-    // something to route around.
-    SLOT_TIMES.forEach((time, i) => {
-      const fullValue = `${SLOT_DATE_LABEL} — ${time}`;
-      const remaining = remainingByTime[i];
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      // Real focus/blur on this button drives form-kit's existing
-      // delegated field_focus/field_blur tracking for "slot" -- no
-      // extra glue needed, same as any other named field. type="button"
-      // elements are never included in FormData, so sharing this name
-      // across every slot button (and the separate hidden input that
-      // actually carries the submitted value) is safe.
-      btn.name = 'slot';
-      btn.dataset.slot = fullValue;
-
-      const timeSpan = document.createElement('span');
-      timeSpan.className = 'rf-slot-time';
-      timeSpan.textContent = time;
-      btn.appendChild(timeSpan);
-
-      const noteSpan = document.createElement('span');
-      noteSpan.className = 'rf-slot-note';
-
-      if (remaining <= 0) {
-        btn.className = 'rf-slot-btn is-full';
-        btn.disabled = true;
-        noteSpan.textContent = 'Booked';
-      } else {
-        btn.className = 'rf-slot-btn';
-        const shown = pickDisplayCount(remaining);
-        noteSpan.textContent = `${shown} slot${shown === 1 ? '' : 's'} left`;
-        btn.addEventListener('click', () => selectSlot(btn, fullValue));
-      }
-      btn.appendChild(noteSpan);
-
-      if (fullValue === selectedSlotValue) btn.classList.add('is-selected');
-      btn.setAttribute('aria-pressed', fullValue === selectedSlotValue ? 'true' : 'false');
-
-      slotPicker.appendChild(btn);
-    });
-
-    if (allFull) {
-      // Default-selected: every real slot is genuinely full, so a
-      // visitor who never touches the picker can still submit -- there's
-      // nothing else valid left to pick anyway.
-      selectSlot(contactBtn, contactBtn.dataset.slot);
-    }
-  }
-
-  async function refreshSlotAvailability() {
-    try {
-      const res = await fetch(`${FORM_ENDPOINT}?action=slot_counts`, { method: 'GET' });
-      const data = await res.json();
-      slotCounts = (data && data.counts) || {};
-      slotCapacities = (data && data.capacities) || {};
-    } catch (_) {
-      // Fall back to "show every slot as open" -- apps-script.gs still
-      // enforces the real cap at submission time regardless, so the
-      // worst case here is a stale picker, never an actual overbook.
-      slotCounts = {};
-      slotCapacities = {};
-    }
-    renderSlots();
-  }
-
-  refreshSlotAvailability();
 
   // -----------------------------------------------------------
   // Location autocomplete: suggest-as-you-type, never forces a
@@ -762,29 +530,9 @@
 
   function personalizeThanks() {
     const childName = document.getElementById('rf-child-name').value.trim();
-    const thanksBody = document.getElementById('thanksBody');
-    if (selectedSlotValue.indexOf(CONTACT_ME_TIME) !== -1) {
-      thanksHeading.textContent = childName ? `thanks — we'll be in touch, ${childName}'s family!` : `thanks — we'll be in touch!`;
-      thanksBody.textContent = "Every slot is full right now, but we've noted your details and will personally reach out to find a time that works.";
-    } else {
-      thanksHeading.textContent = childName ? `see you soon, ${childName}!` : `you're in — see you there.`;
-      thanksBody.textContent = "We've sent a confirmation to your email with your time slot. We can't wait to show you around.";
-    }
+    thanksHeading.textContent = childName ? `thanks — we'll be in touch, ${childName}'s family!` : `thanks — we'll be in touch!`;
+    document.getElementById('thanksBody').textContent = "We've noted your details and will personally reach out soon.";
   }
-
-  // Native required/checkValidity() can't message on a hidden input
-  // (there's nothing visible to anchor a validation bubble to), so the
-  // slot field gets its own guard -- registered on the capture phase so
-  // it always runs before form-kit's own (bubble-phase) submit handler,
-  // regardless of listener registration order.
-  form.addEventListener('submit', (e) => {
-    if (!slotHidden.value) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      slotErrorEl.hidden = false;
-      slotPicker.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, true);
 
   FormKit.wire(form, {
     endpoint: FORM_ENDPOINT,
@@ -810,22 +558,10 @@
       }
     },
     onRejected(rejection) {
-      // The slot they picked filled up between page load and submit
-      // (or the picker was stale) -- refresh real availability and
-      // tell them plainly, rather than silently showing "you're in".
-      if (rejection && rejection.error === 'slot_full') {
-        slotErrorEl.textContent = rejection.message || 'That time just filled up — please choose another.';
-        slotErrorEl.hidden = false;
-        selectedSlotValue = '';
-        slotHidden.value = '';
-        refreshSlotAvailability();
-        slotPicker.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        const errorEl = document.getElementById('rf-error');
-        if (errorEl) {
-          errorEl.textContent = (rejection && rejection.message) || 'Something went wrong — please try again.';
-          errorEl.classList.add('show');
-        }
+      const errorEl = document.getElementById('rf-error');
+      if (errorEl) {
+        errorEl.textContent = (rejection && rejection.message) || 'Something went wrong — please try again.';
+        errorEl.classList.add('show');
       }
     }
   });
